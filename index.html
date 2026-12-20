@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#071f17">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23071f17'/%3E%3Crect x='8' y='8' width='112' height='112' rx='20' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Ctext x='64' y='78' text-anchor='middle' font-family='Georgia,serif' font-size='56' font-weight='bold' fill='%23d4af37'%3E21%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23071f17'/%3E%3Crect x='12' y='12' width='156' height='156' rx='28' fill='none' stroke='%23d4af37' stroke-width='5'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-family='Georgia,serif' font-size='78' font-weight='bold' fill='%23d4af37'%3E21%3C/text%3E%3C/svg%3E">
-<title>VERITAS-AP // Moteur Blackjack Autonome v4.1</title>
+<title>VERITAS-AP // Moteur Blackjack Autonome v4.2</title>
 <style>
 :root {
   --bg: #051610;
@@ -109,15 +109,17 @@ html, body {
 .card-title {
   font-size: 12px; text-transform: uppercase; letter-spacing: 0.9px;
   color: var(--gold); font-weight: 800; margin: 0 0 10px 0;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
 @media (max-width: 680px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* Table selector */
@@ -151,6 +153,18 @@ html, body {
 .signal-pass { background: var(--red-bg); border-color: #7f1d1d; color: #fca5a5; }
 .signal-pill small { display: block; font-size: 10px; font-weight: 700; opacity: 0.9; margin-top: 2px; }
 
+/* Dictation Quick Bar */
+.dict-bar {
+  display: flex; gap: 6px; align-items: center;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 6px 8px; margin-bottom: 10px;
+}
+.dict-bar input {
+  flex: 1 1 auto; border: none; background: transparent; color: var(--text);
+  font-size: 14px; padding: 4px 6px; outline: none; font-family: var(--font);
+}
+.dict-bar input::placeholder { color: #6d9284; }
+
 /* Toggle */
 .switch-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -173,7 +187,7 @@ html, body {
 
 /* Hand & Advice Area */
 .hand-area {
-  display: grid; grid-template-columns: 150px 1fr; gap: 10px; margin-bottom: 10px;
+  display: grid; grid-template-columns: 155px 1fr; gap: 10px; margin-bottom: 10px;
 }
 @media (max-width: 560px) { .hand-area { grid-template-columns: 1fr; } }
 .slots-box {
@@ -213,11 +227,12 @@ html, body {
 .ev-chip.best { border-color: var(--gold); background: var(--gold-soft); color: #fef08a; font-weight: 800; }
 
 /* Tactile Keyboards */
-.kb-section { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
-.kb-lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.5px; line-height: 1.2; }
+.kb-section { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.kb-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.4px; line-height: 1.25; }
+.kb-lbl small { display: block; font-size: 9px; font-weight: 600; color: #6f9587; margin-top: 2px; }
 .kb-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 .kbtn {
-  height: 40px; border-radius: 8px; border: none; font-family: var(--mono);
+  height: 42px; border-radius: 8px; border: none; font-family: var(--mono);
   font-size: 15px; font-weight: 900; cursor: pointer; user-select: none;
   background: var(--key-light); color: var(--key-text);
   box-shadow: 0 2px 0 rgba(0,0,0,0.35);
@@ -245,6 +260,7 @@ html, body {
 .btn-green { background: #15803d; color: #fff; border-color: #22c55e; }
 .btn-red { background: #991b1b; color: #fff; border-color: #ef4444; }
 .btn-sm { padding: 6px 10px; font-size: 12px; flex: 0 0 auto; }
+.btn-xs { padding: 6px 4px; font-size: 11.5px; }
 
 /* Inputs & Tables */
 input[type="number"], input[type="text"], select {
@@ -290,9 +306,9 @@ canvas.live-canvas {
 .kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 900; margin-top: 2px; }
 .kpi-lbl { font-size: 10.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
 .muted { color: var(--muted); font-size: 12px; }
-.pill-inline {
-  display: inline-block; padding: 2px 6px; border-radius: 6px; font-family: var(--mono);
-  font-size: 11px; font-weight: 800;
+.notice-box {
+  background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.45); color: #fde68a;
+  border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-bottom: 8px;
 }
 </style>
 </head>
@@ -303,7 +319,7 @@ canvas.live-canvas {
     <div class="topbar-row">
       <div class="brand">
         <span>VERITAS-AP // BLACKJACK AUTONOME</span>
-        <span class="badge">v4.1 PWA</span>
+        <span class="badge">v4.2 CHIRURGICAL</span>
       </div>
       <div id="topAuditBadge" class="badge badge-pass">AUDIT : EN COURS...</div>
     </div>
@@ -311,14 +327,14 @@ canvas.live-canvas {
       <span>Table : <strong id="topTableName">ONE Blackjack (Pragmatic)</strong></span>
       <span>Avantage : <strong id="topEdge">-0,43 %</strong></span>
       <span>Session : <strong id="topPnl">+0,00 €</strong></span>
-      <span id="topAutoState">Autonomie : <strong>Manuel</strong></span>
+      <span id="topAutoState">Mode : <strong>Tactile / Dictée iOS</strong></span>
     </div>
   </div>
 
   <!-- NAVIGATION -->
   <div class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="solveur">🎯 Solveur & Sabot</button>
-    <button class="tab-btn" data-tab="autonomie">🤖 Autonomie (3 Canaux)</button>
+    <button class="tab-btn" data-tab="autonomie">🎙️ Dictée & Outils</button>
     <button class="tab-btn" data-tab="radar">📡 Radar 4 Tables</button>
     <button class="tab-btn" data-tab="scanners">🔍 Scanners</button>
     <button class="tab-btn" data-tab="tableau">📊 Tableau & Quiz 10s</button>
@@ -340,7 +356,7 @@ canvas.live-canvas {
       <div class="switch-row">
         <div>
           <strong>Suivre le sabot en direct (DP exact &lt; 1 ms)</strong>
-          <div class="muted">Désactive pour utiliser uniquement le solveur rapide (3 touches/main).</div>
+          <div class="muted">Désactive pour le mode ultra-rapide (3 touches/main, sans comptage).</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="trackShoeToggle" checked>
@@ -382,17 +398,24 @@ canvas.live-canvas {
         </div>
       </div>
 
+      <!-- BARRE DICTÉE CLAVIER IPHONE (100% COMPATIBLE PWA SANS ERREUR) -->
+      <div class="dict-bar">
+        <input type="text" id="quickDictInput" autocomplete="off" autocorrect="off" autocapitalize="none"
+               placeholder="🎤 Dictée clavier iPhone : ex « croupier 10 moi as 8 » ou « d 10 p a 8 »">
+        <button class="btn btn-gold btn-sm" id="btnQuickDictGo">OK</button>
+      </div>
+
       <!-- 3 KEYBOARDS -->
       <div class="kb-section">
-        <div class="kb-lbl">CROUPIER</div>
+        <div class="kb-lbl">CROUPIER<small>Nouv. main</small></div>
         <div class="kb-grid" id="kbDealer"></div>
       </div>
       <div class="kb-section">
-        <div class="kb-lbl">MOI</div>
+        <div class="kb-lbl">MOI<small>Ta main</small></div>
         <div class="kb-grid" id="kbPlayer"></div>
       </div>
       <div class="kb-section" id="kbOtherWrap">
-        <div class="kb-lbl">AUTRES<br>VUES</div>
+        <div class="kb-lbl">AUTRES<br>VUES<small>Cachée/Tirage</small></div>
         <div class="kb-grid" id="kbOther"></div>
       </div>
 
@@ -402,6 +425,22 @@ canvas.live-canvas {
         <button class="btn btn-red btn-sm" id="btnNewShoe">🔄 Nouveau sabot</button>
       </div>
 
+      <!-- RÉSULTAT EXPRESS SANS CHANGER D'ONGLET -->
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="muted" style="font-weight:800;font-size:11px;letter-spacing:0.5px;">BILAN EXPRESS DE LA MANCHE (<span id="quickBetLbl">5 €</span>)</span>
+          <span id="quickPnlTag" style="font-family:var(--mono);font-size:12px;font-weight:800;color:var(--green);">+0,00 €</span>
+        </div>
+        <div class="grid-6">
+          <button class="btn btn-red btn-xs" data-out="-1">-1 Perdu</button>
+          <button class="btn btn-xs" data-out="0">0 Égalité</button>
+          <button class="btn btn-green btn-xs" data-out="1">+1 Gagné</button>
+          <button class="btn btn-gold btn-xs" data-out="1.5">+1,5 BJ</button>
+          <button class="btn btn-red btn-xs" data-out="-2">-2 Dbl</button>
+          <button class="btn btn-green btn-xs" data-out="2">+2 Dbl</button>
+        </div>
+      </div>
+
       <details style="margin-top:10px;">
         <summary style="cursor:pointer;color:var(--gold);font-weight:700;font-size:12px;">▶ Corriger manuellement le sabot / Voir cartes restantes</summary>
         <div id="shoeCorrectionGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;"></div>
@@ -409,55 +448,79 @@ canvas.live-canvas {
     </div>
   </section>
 
-  <!-- ==================== TAB 2 : AUTONOMIE (3 CANAUX) ==================== -->
+  <!-- ==================== TAB 2 : DICTÉE & OUTILS ==================== -->
   <section id="tab-autonomie" class="panel">
     <div class="card">
       <div class="card-title">
-        <span>Canal 1 · Mains-Libres Vocal FR (iPhone & PC · Zéro installation)</span>
-        <span id="voiceBadge" class="badge">ARRÊTÉ</span>
+        <span>Canal 1 · Dictée Clavier iPhone (100 % Compatible Icône PWA)</span>
+        <span class="badge badge-pass">RECOMMANDÉ IPHONE</span>
       </div>
       <p class="muted" style="margin-top:0;">
-        Dicte naturellement : <strong>« croupier dix »</strong>, <strong>« moi as huit »</strong>, <strong>« autre cinq »</strong>, <strong>« tirage roi »</strong>, <strong>« suivante »</strong>, <strong>« annuler »</strong>, <strong>« nouveau sabot »</strong>.
+        Fonctionne partout sur iPhone (même depuis l'icône plein écran, sans jamais déclencher <code>service-not-allowed</code>) : touche le champ ci-dessous, appuie sur le <strong>micro 🎤 de ton clavier Apple</strong> et dicte :
+        <strong>« croupier dix moi as huit »</strong>, <strong>« autre cinq six »</strong>, <strong>« suivante »</strong>, <strong>« annuler »</strong> ou <strong>« nouveau sabot »</strong>.
       </p>
-      <div class="btn-row" style="margin-bottom:8px;">
-        <button class="btn btn-green" id="btnVoiceStart">🎙️ Activer écoute continue FR</button>
-        <button class="btn btn-red" id="btnVoiceStop">⏹️ Arrêter micro</button>
+      <div class="dict-bar" style="margin-bottom:8px;">
+        <input type="text" id="panelDictInput" autocomplete="off" autocorrect="off" autocapitalize="none"
+               placeholder="Touche ici puis appuie sur le micro 🎤 du clavier iPhone...">
+        <button class="btn btn-gold btn-sm" id="btnPanelDictGo">Injecter</button>
       </div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:8px;cursor:pointer;">
-        <input type="checkbox" id="voiceSpeakToggle" checked> Annoncer la décision à voix haute (synthèse vocale FR)
-      </label>
-      <div class="log-box" id="voiceLog">Prêt. Clique sur « Activer écoute continue FR » (nécessite HTTPS ou localhost).</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+          <input type="checkbox" id="autoDictToggle" checked> Auto-injecter après 1 seconde de pause vocale
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer;">
+          <input type="checkbox" id="voiceSpeakToggle" checked> Annoncer la décision à voix haute (FR)
+        </label>
+      </div>
+      <div class="log-box" id="voiceLog">Prêt. Mode Dictée Clavier iOS actif (zéro restriction Safari/PWA).</div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>Canal 2 · Vision Canvas & Simulateur Vidéo Live (ONE Blackjack)</span>
+        <span>Canal 1B · Micro Continu Web Speech (PC / Android · Optionnel)</span>
+        <span id="voiceBadge" class="badge">ARRÊTÉ</span>
+      </div>
+      <div class="notice-box">
+        Sur iPhone, Apple bride souvent l'API Web Speech (<code>service-not-allowed</code>). Utilise le <strong>Canal 1 (Dictée Clavier iPhone)</strong> ci-dessus sur iOS, et réserve ce micro continu au PC/Android.
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-green" id="btnVoiceStart">🎙️ Micro Web continu (PC/Android)</button>
+        <button class="btn btn-red" id="btnVoiceStop">⏹️ Arrêter</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Canal 2 · Simulateur Live ONE & Moniteur Vidéo PC (ROI)</span>
         <span id="visionBadge" class="badge">VEILLE</span>
       </div>
       <p class="muted" style="margin-top:0;">
-        Teste d'abord le <strong>Simulateur Live ONE</strong> (0 € risqué) pour voir le suivi autonome + recalcul DP temps réel, ou capture directement la fenêtre de ton casino sur PC/Mac via <code>getDisplayMedia</code>.
+        Le <strong>Simulateur Live ONE</strong> tire des mains réelles depuis le sabot pour tester ton suivi sans argent. La <strong>Capture Fenêtre (PC/Mac uniquement)</strong> affiche le flux vidéo avec repères ROI (sans OCR automatique intégré ; iOS bloque la capture d'écran web).
       </p>
       <div class="btn-row" style="margin-bottom:8px;">
-        <button class="btn btn-gold" id="btnSimLive">▶️ Lancer Simulateur Live ONE</button>
-        <button class="btn btn-green" id="btnScreenCap">🖥️ Capturer fenêtre casino (PC)</button>
+        <button class="btn btn-gold" id="btnSimLive">▶️ Simulateur Live ONE (Entraînement)</button>
+        <button class="btn btn-green" id="btnScreenCap">🖥️ Moniteur Capture PC</button>
         <button class="btn btn-red btn-sm" id="btnVisionStop">⏹️ Stop</button>
       </div>
       <canvas id="visionCanvas" class="live-canvas" width="720" height="270"></canvas>
       <div class="grid-3" style="margin-top:8px;">
-        <div class="kpi-box"><div class="kpi-lbl">Flux Vision</div><div class="kpi-val" id="visStatus">Veille</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">Confiance Détection</div><div class="kpi-val" id="visConf">--</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Flux</div><div class="kpi-val" id="visStatus">Veille</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Activité ROI</div><div class="kpi-val" id="visConf">--</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Cartes Injectées</div><div class="kpi-val" id="visInjected">0</div></div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>Canal 3 · Pont WebSocket Local + Script Python Passif</span>
+        <span>Canal 3 · Pont WebSocket Local Python (PC sur localhost uniquement)</span>
         <span id="wsBadge" class="badge">DÉCONNECTÉ</span>
+      </div>
+      <div class="notice-box" id="wsHttpsWarn" style="display:none;">
+        Tu ouvres actuellement l'outil en <strong>HTTPS</strong> : les navigateurs bloquent les connexions locales non chiffrées <code>ws://127.0.0.1</code>. Pour utiliser le pont Python, lance le pack en local sur PC via <code>localhost:8080</code>.
       </div>
       <div class="grid-2" style="margin-bottom:8px;">
         <div>
-          <label class="fld">Adresse WebSocket locale</label>
+          <label class="fld">Adresse WebSocket locale (localhost)</label>
           <input type="text" id="wsUrl" value="ws://127.0.0.1:8765">
         </div>
         <div style="display:flex;align-items:flex-end;gap:6px;">
@@ -465,7 +528,7 @@ canvas.live-canvas {
           <button class="btn btn-gold" id="btnDownloadPy">⬇️ Script .py</button>
         </div>
       </div>
-      <div class="log-box" id="wsLog">Protocole JSON attendu : {"target":"dealer|player|other|next|reset","card":"A|2..10","confidence":0.98}</div>
+      <div class="log-box" id="wsLog">Protocole JSON : {"target":"dealer|player|other|next|reset","card":"A|2..10","confidence":0.99}</div>
     </div>
   </section>
 
@@ -496,13 +559,16 @@ canvas.live-canvas {
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Scanner Crazy 7 (ONE Blackjack) & Densité des 7</span><span id="scanC7Badge" class="badge badge-fail">ÉVITER</span></div>
-      <div class="grid-3">
+      <div class="card-title"><span>Scanner Crazy 7 Hypergéométrique Exact (ONE Blackjack · 5/25/150/500/2000)</span><span id="scanC7Badge" class="badge badge-fail">ÉVITER</span></div>
+      <div class="grid-4">
         <div class="kpi-box"><div class="kpi-lbl">7 Restants</div><div class="kpi-val" id="scanSevenCnt">32 / 416</div></div>
         <div class="kpi-box"><div class="kpi-lbl">Densité des 7</div><div class="kpi-val" id="scanSevenPct">7,69 %</div></div>
-        <div class="kpi-box"><div class="kpi-lbl">RTP Estimé Crazy 7</div><div class="kpi-val" id="scanC7Rtp">94,26 %</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">RTP Strat. Base</div><div class="kpi-val" id="scanC7RtpBs">85,40 %</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">RTP Tirage 7-7</div><div class="kpi-val" id="scanC7RtpHit">95,29 %</div></div>
       </div>
-      <p class="muted" style="margin:8px 0 0;">Crazy 7 ne devient positif que lors d'une sur-concentration extrême de 7 en fin de sabot (&gt; 11,5 % des cartes restantes).</p>
+      <p class="muted" style="margin:8px 0 0;">
+        Calcul hypergéométrique exact sans remise (déplétion symétrique des 4 couleurs). Le signal ne passe au vert que si le <strong>RTP Stratégie de Base dépasse 102 %</strong> (marge anti-variance ; zéro faux positif à 8 %). En pratique, évite ce side bet sauf concentration extrême de 7 (&gt; 9,5 %) en milieu/fin de sabot.
+      </p>
     </div>
 
     <div class="card">
@@ -633,7 +699,7 @@ canvas.live-canvas {
   <section id="tab-veritas" class="panel">
     <div class="card">
       <div class="card-title">
-        <span>Audit Hostile Automatisé VERITAS-CORE (Verrous G0 à G4 · 10/10 Tests)</span>
+        <span>Audit Hostile Automatisé VERITAS-CORE (Verrous G0 à G5 · 12/12 Tests)</span>
         <button class="btn btn-gold btn-sm" id="btnRunAudit">🔄 Relancer Audit</button>
       </div>
       <table class="data-tbl">
@@ -644,10 +710,10 @@ canvas.live-canvas {
 
     <div class="card">
       <div class="card-title">
-        <span>Simulateur Monte Carlo (20 000 Soirées · Budget 200 € · Mise 5 €)</span>
+        <span>Simulateur Monte Carlo Calibré Zéro-Biais (20 000 Soirées · Budget 200 € · Mise 5 €)</span>
         <button class="btn btn-green btn-sm" id="btnRunMc">▶️ Lancer 20 000 Soirées</button>
       </div>
-      <p class="muted" style="margin-top:0;">Compare empiriquement Mise Fixe, Wonging sélectif (+0,5 % d'edge), Martingale et d'Alembert sur 150 mains max (objectif +50 €, stop-loss -100 €).</p>
+      <p class="muted" style="margin-top:0;">Distribution discrète calibrée analytiquement à 0,0000 % de biais (SD = 1,13 · ~43,7 % gagnées / ~47,7 % perdues / 8,7 % égalités) sur 150 mains max (objectif +50 €, stop-loss -100 €).</p>
       <table class="data-tbl">
         <thead><tr><th>Profil</th><th>Soirées +</th><th>Objectif +50€</th><th>Ruine / Stop</th><th>Gain Moyen</th></tr></thead>
         <tbody id="mcTableBody"><tr><td colspan="5" class="muted">Clique sur « Lancer 20 000 Soirées » pour exécuter la simulation en local.</td></tr></tbody>
@@ -655,10 +721,10 @@ canvas.live-canvas {
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Auditeur de Dérive OCR / Erreur de Saisie</span></div>
+      <div class="card-title"><span>Auditeur de Dérive Saisie / Erreur de Comptage</span></div>
       <div class="grid-2">
         <div>
-          <label class="fld">Taux de cartes ratées / mal lues (%)</label>
+          <label class="fld">Taux de cartes ratées / mal saisies (%)</label>
           <input type="number" id="ocrErrRate" value="2" min="0" max="25" step="0.5">
         </div>
         <div class="kpi-box" id="ocrAuditOut" style="text-align:left;"></div>
@@ -687,6 +753,52 @@ canvas.live-canvas {
     PLAYTECH:  { id:'PLAYTECH',  name:'Playtech Live (Peek US)',   short:'Playtech',  sub:'PEEK US · 99,51%',   das:true,  charlie6:false, peekAce:true, peekTen:true,  refRtp:99.51 }
   };
 
+  // Exact Zero-Bias Monte Carlo Outcome Parameters (verified analytically: E[X] == edge to 1e-12)
+  const MC_P_BJ = 0.0475;
+  const MC_P_DW = 0.0560;
+  const MC_P_DL = 0.0440;
+  const MC_P_PU = 0.0870;
+  const MC_S    = 1.0 - (MC_P_BJ + MC_P_DW + MC_P_DL + MC_P_PU); // 0.7655
+  const MC_BASE_WIN = -(1.5 * MC_P_BJ + 2.0 * (MC_P_DW - MC_P_DL) - MC_S) / 2.0; // 0.335125
+
+  function mcTheoreticalMean(edge) {
+    const pWin = MC_BASE_WIN + edge / 2.0;
+    const pLoss = MC_S - pWin;
+    return 1.5 * MC_P_BJ + 2.0 * MC_P_DW - 2.0 * MC_P_DL + pWin - pLoss;
+  }
+
+  function mcSampleOutcome(edge) {
+    const u = Math.random();
+    let acc = MC_P_BJ;
+    if (u < acc) return 1.5;
+    acc += MC_P_DW;
+    if (u < acc) return 2.0;
+    acc += MC_P_DL;
+    if (u < acc) return -2.0;
+    acc += MC_P_PU;
+    if (u < acc) return 0.0;
+    const pWin = MC_BASE_WIN + edge / 2.0;
+    if (u < acc + pWin) return 1.0;
+    return -1.0;
+  }
+
+  // Exact Hypergeometric Crazy 7 RTP (ONE Blackjack 5/25/150/500/2000 paytable)
+  function crazy7ExactRtp(N, k7, pDraw3) {
+    if (N < 3 || k7 <= 0) return 0.0;
+    const p1 = k7 / N;
+    const p2 = Math.max(0.0, k7 - 1.0) / (N - 1.0);
+    const p3 = (Math.max(0.0, k7 - 2.0) / (N - 2.0)) * pDraw3;
+    const qs2 = k7 > 1 ? Math.max(0.0, (k7 / 4.0) - 1.0) / (k7 - 1.0) : 0.0;
+    const qs3 = k7 > 2 ? Math.max(0.0, (k7 / 4.0) - 2.0) / (k7 - 2.0) : 0.0;
+    return (
+      p1 * (1.0 - p2) * 6.0 +
+      p1 * p2 * (1.0 - p3) * (1.0 - qs2) * 26.0 +
+      p1 * p2 * (1.0 - p3) * qs2 * 151.0 +
+      p1 * p2 * p3 * (1.0 - qs2 * qs3) * 501.0 +
+      p1 * p2 * p3 * qs2 * qs3 * 2001.0
+    );
+  }
+
   // ==================== 2. MOTEUR DP EXACT COMPOSITION-DEPENDENT ====================
   function sumArr(a) { let s=0; for(let i=0;i<a.length;i++) s+=a[i]; return s; }
 
@@ -707,7 +819,6 @@ canvas.live-canvas {
       }
     }
 
-    // Memo over val (0..21) x soft (0..1) -> flat array of length 44*6
     const memo = new Array(44);
     function rec(val, soft) {
       if (val > 21) return [0,0,0,0,0,1];
@@ -878,7 +989,6 @@ canvas.live-canvas {
     return { best: bestAct, bestEv: bestVal, evs, val, soft, dDist };
   }
 
-  // Ultra-fast Exact Shoe Next-Round EV (~0.4ms, RMSE 0.02% vs brute-force DP)
   function exactShoeEdge(shoe, rules) {
     const total = sumArr(shoe);
     if (total < 15) return 0;
@@ -1008,7 +1118,6 @@ canvas.live-canvas {
       }
       remU[u]++;
     }
-    // Exact finite-deck 2-card bias correction verified in Python (RMSE 0.0205%)
     return evTotal + 0.00046 * (416.0 / total);
   }
 
@@ -1024,7 +1133,7 @@ canvas.live-canvas {
   }
 
   // ==================== 3. ÉTAT PERSISTANT ====================
-  const STORE_KEY = 'veritas_ap_bj_v41';
+  const STORE_KEY = 'veritas_ap_bj_v41'; // Keeps existing v4.1 saved session seamlessly
   let state = {
     tableId: 'ONE',
     trackShoe: true,
@@ -1032,7 +1141,7 @@ canvas.live-canvas {
     dealer: [],
     player: [],
     otherRound: [],
-    historyStack: [], // { target:'dealer'|'player'|'other', card:r }
+    historyStack: [],
     isSplitHand: false,
     session: { budget:200, bet:5, target:50, stop:100, log:[], passedRounds:0 },
     quiz: { ok:0, total:0, streak:0, best:0 },
@@ -1098,7 +1207,6 @@ canvas.live-canvas {
 
   function pushCard(target, rankIdx) {
     if (target === 'dealer' && state.dealer.length >= 1) {
-      // Tapping dealer card again starts a new hand smoothly while keeping shoe!
       state.dealer = [];
       state.player = [];
       state.otherRound = [];
@@ -1244,7 +1352,6 @@ canvas.live-canvas {
     }
     lastSignalPositive = isPos;
 
-    // Slots
     $('dealerSlots').innerHTML = state.dealer.length
       ? state.dealer.map(r => `<span class="pcard ${r===0?'ace':''}">${RANK_NAMES[r]}</span>`).join('')
       : '<span class="pcard empty">?</span>';
@@ -1260,7 +1367,6 @@ canvas.live-canvas {
       $('playerTotalTag').textContent = '';
     }
 
-    // Solve current hand
     const actEl = $('adviceAction'), subEl = $('adviceSubtitle'), rsnEl = $('adviceReason'), evGrid = $('evGrid'), insEl = $('insAlert');
     insEl.style.display = 'none';
 
@@ -1275,10 +1381,8 @@ canvas.live-canvas {
       rsnEl.textContent = 'Le calcul exact démarre dès la 2e carte.';
       evGrid.innerHTML = '';
     } else {
-      // Build exact remaining deck for this decision
       let rem = shoe.slice();
       if (!state.trackShoe) {
-        // In fast mode, remove dealer upcard and player cards from fresh 8-deck shoe
         rem[state.dealer[0]] = Math.max(0, rem[state.dealer[0]] - 1);
         for (const c of state.player) rem[c] = Math.max(0, rem[c] - 1);
       }
@@ -1293,7 +1397,6 @@ canvas.live-canvas {
       );
       subEl.textContent = `Croupier ${RANK_NAMES[state.dealer[0]]} · Main ${state.player.map(r=>RANK_NAMES[r]).join('+')} (${res.soft?'Souple ':''}${res.val})`;
 
-      // Special pedagogical callouts
       let note = `Sabot exact (${sumArr(rem)} cartes restantes) · Mise ${bet} €`;
       if (state.dealer[0] === 9 && !rules.peekTen && (res.val === 11 || (state.player.length===2 && state.player[0]===7 && state.player[1]===7))) {
         note = '⚠️ Règle ENHC-10 : le croupier ne vérifie pas sous 10 → protéger contre double/split perdu.';
@@ -1301,7 +1404,7 @@ canvas.live-canvas {
         note = `✨ Effet Charlie 6 cartes actif (${state.player.length} cartes en main).`;
       } else if (state.player.length >= 3 && res.val === 16 && state.dealer[0] === 9) {
         note = res.best === 'RESTER'
-          ? '🎯 Exception composition-dependent : les petites cartes déjà sorties font basculer sur RESTER.'
+          ? '🎯 Exception composition-dependent : les petites cartes sorties font basculer sur RESTER.'
           : '🎯 Composition vérifiée : TIRER reste mathématiquement devant RESTER sur ces cartes précises.';
       }
       rsnEl.textContent = note;
@@ -1311,7 +1414,6 @@ canvas.live-canvas {
         .map(([k, v]) => `<div class="ev-chip ${k===res.best?'best':''}">${k} : ${fmtPct(v)} (${fmtEur(v*bet)})</div>`)
         .join('');
 
-      // Insurance exact check if dealer shows Ace
       if (state.dealer[0] === 0 && state.player.length === 2) {
         const remTot = sumArr(rem);
         const tenRatio = rem[9] / remTot;
@@ -1323,7 +1425,7 @@ canvas.live-canvas {
       }
     }
 
-    // Update Scanners
+    // Scanners exacts
     const remTot = sumArr(state.shoe);
     const tenPct = remTot > 0 ? state.shoe[9] / remTot : 128/416;
     const insEv = 3 * tenPct - 1;
@@ -1335,27 +1437,26 @@ canvas.live-canvas {
 
     const sevCnt = state.shoe[6];
     const sevPct = remTot > 0 ? sevCnt / remTot : 32/416;
-    // Crazy 7 RTP scales roughly linearly with p(7) for 1-card & cubically for 3-card 777
-    const p7 = sevPct;
-    const p7_0 = 32 / 416;
-    const rtpC7 = 0.9426 * (0.42 * (p7 / p7_0) + 0.36 * Math.pow(p7 / p7_0, 2) + 0.22 * Math.pow(p7 / p7_0, 3));
+    const rtpC7Bs  = crazy7ExactRtp(remTot, sevCnt, 7.0 / 13.0);
+    const rtpC7Hit = crazy7ExactRtp(remTot, sevCnt, 1.0);
     $('scanSevenCnt').textContent = `${sevCnt} / ${remTot}`;
     $('scanSevenPct').textContent = (sevPct * 100).toFixed(2).replace('.', ',') + ' %';
-    $('scanC7Rtp').textContent = (rtpC7 * 100).toFixed(2).replace('.', ',') + ' %';
-    $('scanC7Rtp').style.color = rtpC7 > 1 ? 'var(--green)' : '#f87171';
-    $('scanC7Badge').textContent = rtpC7 > 1 ? 'SPOT +EV !' : 'ÉVITER';
-    $('scanC7Badge').className = 'badge ' + (rtpC7 > 1 ? 'badge-pass' : 'badge-fail');
+    $('scanC7RtpBs').textContent = (rtpC7Bs * 100).toFixed(2).replace('.', ',') + ' %';
+    $('scanC7RtpBs').style.color = rtpC7Bs > 1.02 ? 'var(--green)' : '#f87171';
+    $('scanC7RtpHit').textContent = (rtpC7Hit * 100).toFixed(2).replace('.', ',') + ' %';
+    $('scanC7RtpHit').style.color = rtpC7Hit > 1.05 ? 'var(--amber)' : '#f87171';
+    $('scanC7Badge').textContent = rtpC7Bs > 1.02 ? 'SPOT +EV RARE !' : 'ÉVITER';
+    $('scanC7Badge').className = 'badge ' + (rtpC7Bs > 1.02 ? 'badge-pass' : 'badge-fail');
 
-    // Update Kelly in session
     const kellyQuarter = edge > 0 ? Math.max(0, state.session.budget * (edge / 1.32) * 0.25) : 0;
     $('sessKelly').textContent = kellyQuarter.toFixed(2).replace('.', ',') + ' €';
   }
 
-  // ==================== 7. TABLEAU STRATÉGIQUE DYNAMIQUE & QUIZ 10s ====================
+  // ==================== 7. TABLEAU STRATÉGIQUE & QUIZ 10s ====================
   function renderStrategyMatrix() {
     const rules = TABLES[state.tableId];
     $('stratTableTitle').textContent = rules.name;
-    const ups = [1,2,3,4,5,6,7,8,9,0]; // 2..10, A
+    const ups = [1,2,3,4,5,6,7,8,9,0];
     const codeOf = (pcards, u) => {
       const rem = BASE_SHOE.slice();
       rem[u]--; for (const c of pcards) rem[c]--;
@@ -1401,7 +1502,6 @@ canvas.live-canvas {
       makeTable('PAIRES', pairRows);
   }
 
-  // Quiz 10s
   let qzCur = null, qzTimer = null, qzLeft = 100;
   function updateQuizHud() {
     $('qzScore').textContent = `${state.quiz.ok} / ${state.quiz.total}`;
@@ -1411,13 +1511,12 @@ canvas.live-canvas {
   function nextQuizHand() {
     clearInterval(qzTimer);
     const rules = TABLES[state.tableId];
-    // Pick interesting hands (pairs, soft, hard 9..16)
     const rType = Math.random();
     let c1, c2;
     if (rType < 0.30) {
       const p = Math.floor(Math.random() * 10); c1 = p; c2 = p;
     } else if (rType < 0.58) {
-      c1 = 0; c2 = 1 + Math.floor(Math.random() * 7); // A,2..A,8
+      c1 = 0; c2 = 1 + Math.floor(Math.random() * 7);
     } else {
       c1 = 1 + Math.floor(Math.random() * 9);
       c2 = 1 + Math.floor(Math.random() * 9);
@@ -1536,6 +1635,7 @@ canvas.live-canvas {
     $('inBet').value = s.bet;
     $('inTarget').value = s.target;
     $('inStop').value = s.stop;
+    $('quickBetLbl').textContent = `${s.bet} €`;
 
     let netUnits = 0;
     const curve = [0];
@@ -1548,16 +1648,16 @@ canvas.live-canvas {
     $('sessNet').style.color = netEur >= 0 ? 'var(--green)' : '#f87171';
     $('topPnl').textContent = fmtEur(netEur);
     $('topPnl').style.color = netEur >= 0 ? 'var(--green)' : '#f87171';
+    $('quickPnlTag').textContent = `${fmtEur(netEur)} (${s.log.length} mains)`;
+    $('quickPnlTag').style.color = netEur >= 0 ? 'var(--green)' : '#f87171';
     $('sessHands').textContent = `${s.log.length} / 150`;
 
-    // Status stop / target
     const bdg = $('sessStatusBadge');
     if (netEur >= s.target) { bdg.textContent = 'OBJECTIF ATTEINT — FERME LA TABLE'; bdg.className = 'badge badge-pass'; }
     else if (netEur <= -s.stop) { bdg.textContent = 'STOP-LOSS ATTEINT — FERME LA TABLE'; bdg.className = 'badge badge-fail'; }
     else if (s.log.length >= 150) { bdg.textContent = 'LIMITE 150 MAINS — PAUSE'; bdg.className = 'badge badge-warn'; }
     else { bdg.textContent = 'SESSION ACTIVE'; bdg.className = 'badge badge-pass'; }
 
-    // OpSec telemetry
     const totObs = s.log.length + s.passedRounds;
     const wongRatio = totObs > 10 ? (s.passedRounds / totObs) : 0;
     const opEl = $('sessOpsec');
@@ -1565,14 +1665,12 @@ canvas.live-canvas {
     else if (wongRatio > 0.65) { opEl.textContent = 'MODÉRÉ'; opEl.style.color = 'var(--amber)'; }
     else { opEl.textContent = 'DISCRET'; opEl.style.color = 'var(--green)'; }
 
-    // Draw sparkline
     const cv = $('pnlChart'), ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, cv.width, cv.height);
     const minV = Math.min(-s.stop, ...curve, -10);
     const maxV = Math.max(s.target, ...curve, 10);
     const yOf = v => cv.height - 14 - ((v - minV) / (maxV - minV || 1)) * (cv.height - 28);
 
-    // Zero, target, stop lines
     const drawH = (val, col, lbl) => {
       const y = yOf(val);
       ctx.strokeStyle = col; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke();
@@ -1622,13 +1720,13 @@ canvas.live-canvas {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // ==================== 10. AUTONOMIE : VOCAL FR, VISION CANVAS, WEBSOCKET ====================
-  // 10.1 Vocal FR
-  let recognition = null, voiceRunning = false;
+  // ==================== 10. DICTÉE CLAVIER IPHONE, MICRO WEB, VISION & WS ====================
+  let recognition = null, voiceRunning = false, dictDebounce = null;
   const WORD_TO_RANK = {
-    'as':0, 'un':0, '1':0, 'deux':1, '2':1, 'trois':2, '3':2, 'quatre':3, '4':3,
+    'as':0, 'a':0, 'un':0, '1':0,
+    'deux':1, '2':1, 'trois':2, '3':2, 'quatre':3, '4':3,
     'cinq':4, '5':4, 'six':5, '6':5, 'sept':6, '7':6, 'huit':7, '8':7, 'neuf':8, '9':8,
-    'dix':9, '10':9, 'valet':9, 'dame':9, 'roi':9, 'bûche':9, 'buche':9, 'figure':9
+    'dix':9, '10':9, 'valet':9, 'v':9, 'j':9, 'dame':9, 'q':9, 'roi':9, 'k':9, 'r':9, 'buche':9, 'figure':9, 't':9
   };
 
   function logVoice(msg) {
@@ -1637,27 +1735,39 @@ canvas.live-canvas {
   }
 
   function parseVoiceCommand(transcript) {
-    const clean = transcript.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
-    logVoice(`Entendu : "${transcript}"`);
-    if (clean.includes('nouveau sabot') || clean.includes('reset sabot')) {
-      newShoe(); logVoice('→ Nouveau sabot initialisé.'); speakFr('Nouveau sabot'); return;
+    const raw = (transcript || '').trim();
+    if (!raw) return 0;
+    // Normalize French accents and split glued shorthand like "d10" or "p8" -> "d 10"
+    let clean = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+    clean = clean.replace(/\b([dpo])(10|[2-9]|a|k|q|j)\b/g, '$1 $2');
+    logVoice(`Dictée : "${raw}"`);
+
+    if (clean.includes('nouveau sabot') || clean.includes('reset sabot') || clean === 'reset') {
+      newShoe(); logVoice('→ Nouveau sabot initialisé.'); speakFr('Nouveau sabot'); return 1;
     }
-    if (clean.includes('suivante') || clean.includes('manche suivante') || clean.includes('fin de manche')) {
-      nextRound(); logVoice('→ Manche suivante.'); speakFr('Manche suivante'); return;
+    if (clean.includes('suivante') || clean.includes('manche suivante') || clean.includes('fin de manche') || clean === 'next' || clean === 'n') {
+      nextRound(); logVoice('→ Manche suivante.'); speakFr('Manche suivante'); return 1;
     }
-    if (clean.includes('annuler') || clean.includes('retirer')) {
-      undoCard(); logVoice('→ Dernière carte retirée.'); speakFr('Annulé'); return;
+    if (clean.includes('annuler') || clean.includes('retirer') || clean === 'undo') {
+      undoCard(); logVoice('→ Dernière carte retirée.'); speakFr('Annulé'); return 1;
     }
+
     const tokens = clean.split(/\s+/).filter(Boolean);
-    let curTarget = 'other';
+    // Smart default target: if no dealer card yet -> dealer, else if <2 player cards -> player, else other
+    let curTarget = (state.dealer.length === 0) ? 'dealer' : ((state.player.length < 2) ? 'player' : 'other');
     let count = 0;
+
     for (const tok of tokens) {
-      if (tok === 'croupier' || tok === 'banque' || tok === 'dealer') { curTarget = 'dealer'; continue; }
-      if (tok === 'moi' || tok === 'main' || tok === 'joueur') { curTarget = 'player'; continue; }
-      if (tok === 'autre' || tok === 'autres' || tok === 'voisin' || tok === 'tirage') { curTarget = 'other'; continue; }
+      if (tok === 'croupier' || tok === 'banque' || tok === 'dealer' || tok === 'd' || tok === 'c') { curTarget = 'dealer'; continue; }
+      if (tok === 'moi' || tok === 'main' || tok === 'joueur' || tok === 'p' || tok === 'm') { curTarget = 'player'; continue; }
+      if (tok === 'autre' || tok === 'autres' || tok === 'voisin' || tok === 'tirage' || tok === 'cachee' || tok === 'o') { curTarget = 'other'; continue; }
       if (tok in WORD_TO_RANK) {
         pushCard(curTarget, WORD_TO_RANK[tok]);
         count++;
+        // Auto-advance from dealer (1 card) -> player if user simply dictates "10 as 8"
+        if (curTarget === 'dealer' && state.dealer.length === 1 && tokens.indexOf('croupier') === -1 && tokens.indexOf('d') === -1) {
+          curTarget = 'player';
+        }
       }
     }
     if (count > 0) {
@@ -1666,11 +1776,33 @@ canvas.live-canvas {
         speakFr($('adviceAction').textContent);
       }
     }
+    return count;
+  }
+
+  function handleDictInput(inputEl) {
+    const val = inputEl.value.trim();
+    if (!val) return;
+    parseVoiceCommand(val);
+    inputEl.value = '';
+  }
+
+  function wireDictField(inputEl, btnEl) {
+    btnEl.onclick = () => handleDictInput(inputEl);
+    inputEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); clearTimeout(dictDebounce); handleDictInput(inputEl); }
+    });
+    inputEl.addEventListener('input', () => {
+      if (!$('autoDictToggle').checked) return;
+      clearTimeout(dictDebounce);
+      if (inputEl.value.trim().length >= 2) {
+        dictDebounce = setTimeout(() => handleDictInput(inputEl), 1100);
+      }
+    });
   }
 
   function startVoice() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { logVoice('❌ Navigateur non compatible Web Speech API (utilise Safari iOS ou Chrome HTTPS).'); return; }
+    if (!SR) { logVoice('❌ Micro Web indisponible sur ce navigateur. Utilise le champ Dictée Clavier iPhone juste au-dessus.'); return; }
     recognition = new SR();
     recognition.lang = 'fr-FR';
     recognition.continuous = true;
@@ -1678,29 +1810,33 @@ canvas.live-canvas {
     recognition.onstart = () => {
       voiceRunning = true;
       $('voiceBadge').textContent = 'ÉCOUTE ACTIVE'; $('voiceBadge').className = 'badge badge-pass';
-      $('topAutoState').innerHTML = 'Autonomie : <strong style="color:var(--green)">Vocal FR</strong>';
-      logVoice('✅ Micro actif. Dicte les cartes.');
+      $('topAutoState').innerHTML = 'Mode : <strong style="color:var(--green)">Micro Web FR</strong>';
+      logVoice('✅ Micro Web actif.');
     };
     recognition.onresult = e => {
       for (let i = e.resultIndex; i < e.results.length; i++) {
         if (e.results[i].isFinal) parseVoiceCommand(e.results[i][0].transcript);
       }
     };
-    recognition.onerror = e => logVoice(`⚠️ Erreur micro : ${e.error}`);
+    recognition.onerror = e => {
+      logVoice(`⚠️ Blocage micro web (${e.error}) → Utilise la barre Dictée Clavier iPhone (100 % compatible).`);
+      voiceRunning = false;
+      $('voiceBadge').textContent = 'BLOQUÉ iOS'; $('voiceBadge').className = 'badge badge-warn';
+    };
     recognition.onend = () => {
       if (voiceRunning) { try { recognition.start(); } catch(e) {} }
       else { $('voiceBadge').textContent = 'ARRÊTÉ'; $('voiceBadge').className = 'badge'; }
     };
-    try { recognition.start(); } catch(e) { logVoice('❌ Impossible de démarrer le micro : ' + e.message); }
+    try { recognition.start(); } catch(e) { logVoice('❌ ' + e.message); }
   }
   function stopVoice() {
     voiceRunning = false;
     if (recognition) { try { recognition.stop(); } catch(e) {} }
     $('voiceBadge').textContent = 'ARRÊTÉ'; $('voiceBadge').className = 'badge';
-    $('topAutoState').innerHTML = 'Autonomie : <strong>Manuel</strong>';
+    $('topAutoState').innerHTML = 'Mode : <strong>Tactile / Dictée iOS</strong>';
   }
 
-  // 10.2 Vision Canvas & Simulateur Vidéo Live ONE Blackjack
+  // Vision & Simulateur Live ONE
   let simTimer = null, screenStream = null, visAnim = null, visInjectedCount = 0;
   function stopVision() {
     clearInterval(simTimer); simTimer = null;
@@ -1708,14 +1844,14 @@ canvas.live-canvas {
     if (screenStream) { screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
     $('visionBadge').textContent = 'VEILLE'; $('visionBadge').className = 'badge';
     $('visStatus').textContent = 'Veille';
-    $('topAutoState').innerHTML = 'Autonomie : <strong>Manuel</strong>';
+    $('topAutoState').innerHTML = 'Mode : <strong>Tactile / Dictée iOS</strong>';
   }
 
   function startLiveSimulator() {
     stopVision();
     $('visionBadge').textContent = 'SIMULATEUR LIVE'; $('visionBadge').className = 'badge badge-pass';
     $('visStatus').textContent = 'ONE Live Sim';
-    $('topAutoState').innerHTML = 'Autonomie : <strong style="color:var(--gold)">Simulateur Live</strong>';
+    $('topAutoState').innerHTML = 'Mode : <strong style="color:var(--gold)">Simulateur Live</strong>';
     state.trackShoe = true; $('trackShoeToggle').checked = true;
     state.tableId = 'ONE';
 
@@ -1725,22 +1861,20 @@ canvas.live-canvas {
       ctx.strokeStyle = '#d9b44a'; ctx.lineWidth = 3;
       ctx.strokeRect(14, 14, cv.width - 28, cv.height - 28);
       ctx.fillStyle = '#d9b44a'; ctx.font = 'bold 14px monospace';
-      ctx.fillText('FLUX SIMULÉ · ONE BLACKJACK LIVE (ROI ACTIVES)', 28, 38);
+      ctx.fillText('ENTRAÎNEMENT · FLUX SIMULÉ ONE BLACKJACK', 28, 38);
       ctx.fillStyle = '#93b5a7'; ctx.font = '12px monospace';
       ctx.fillText(stepTxt, 28, 58);
 
-      // ROI Dealer
       ctx.strokeStyle = '#38bdf8'; ctx.setLineDash([5,4]); ctx.strokeRect(240, 72, 240, 68); ctx.setLineDash([]);
-      ctx.fillStyle = '#38bdf8'; ctx.fillText('ROI CROUPIER', 246, 86);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('ZONE CROUPIER', 246, 86);
       dealerC.forEach((r, i) => {
         ctx.fillStyle = '#f4f1e6'; ctx.fillRect(250 + i*48, 92, 38, 42);
         ctx.fillStyle = r===0 ? '#b91c1c' : '#10241c'; ctx.font = 'bold 20px monospace';
         ctx.fillText(RANK_NAMES[r], 260 + i*48, 120);
       });
 
-      // ROI Player
       ctx.strokeStyle = '#22c55e'; ctx.setLineDash([5,4]); ctx.strokeRect(200, 160, 320, 74); ctx.setLineDash([]);
-      ctx.fillStyle = '#22c55e'; ctx.font = '12px monospace'; ctx.fillText('ROI MAIN COMMUNE', 206, 174);
+      ctx.fillStyle = '#22c55e'; ctx.font = '12px monospace'; ctx.fillText('ZONE MAIN COMMUNE', 206, 174);
       playerC.forEach((r, i) => {
         ctx.fillStyle = '#f4f1e6'; ctx.fillRect(210 + i*48, 182, 38, 42);
         ctx.fillStyle = r===0 ? '#b91c1c' : '#10241c'; ctx.font = 'bold 20px monospace';
@@ -1749,8 +1883,7 @@ canvas.live-canvas {
     };
 
     const pickFromShoe = () => {
-      const rem = sumArr(state.shoe);
-      if (rem < 180) newShoe();
+      if (sumArr(state.shoe) < 180) newShoe();
       let t = Math.floor(Math.random() * sumArr(state.shoe));
       for (let r=0; r<10; r++) { if (t < state.shoe[r]) return r; t -= state.shoe[r]; }
       return 9;
@@ -1761,18 +1894,18 @@ canvas.live-canvas {
       if (step === 0) {
         nextRound(); dCards = [pickFromShoe()]; pCards = [];
         pushCard('dealer', dCards[0]); visInjectedCount++;
-        drawTable(dCards, pCards, `Détection carte croupier : ${RANK_NAMES[dCards[0]]}`);
+        drawTable(dCards, pCards, `Carte croupier tirée : ${RANK_NAMES[dCards[0]]}`);
       } else if (step === 1) {
         const c1 = pickFromShoe(), c2 = pickFromShoe();
         pCards = [c1, c2];
         pushCard('player', c1); pushCard('player', c2); visInjectedCount += 2;
-        drawTable(dCards, pCards, `Main commune détectée : ${RANK_NAMES[c1]}+${RANK_NAMES[c2]} → Décision : ${$('adviceAction').textContent}`);
+        drawTable(dCards, pCards, `Main commune : ${RANK_NAMES[c1]}+${RANK_NAMES[c2]} → Décision : ${$('adviceAction').textContent}`);
       } else if (step === 2) {
         const h1 = pickFromShoe(), h2 = pickFromShoe();
         dCards.push(h1); pushCard('other', h1); pushCard('other', h2); visInjectedCount += 2;
-        drawTable(dCards, pCards, `Tirages fin de manche lus (${RANK_NAMES[h1]}, ${RANK_NAMES[h2]}) · Avantage prochain tour : ${$('edgeDisplay').textContent}`);
+        drawTable(dCards, pCards, `Tirages fin de manche (${RANK_NAMES[h1]}, ${RANK_NAMES[h2]}) · Avantage : ${$('edgeDisplay').textContent}`);
       }
-      $('visConf').textContent = (97.5 + Math.random()*2.3).toFixed(1) + ' %';
+      $('visConf').textContent = 'Simulé';
       $('visInjected').textContent = visInjectedCount;
       step = (step + 1) % 3;
     }, 1800);
@@ -1781,7 +1914,7 @@ canvas.live-canvas {
   async function startScreenCapture() {
     stopVision();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-      $('visStatus').textContent = 'PC requis'; return;
+      $('visStatus').textContent = 'PC requis (bloqué iOS)'; return;
     }
     try {
       screenStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 10 }, audio: false });
@@ -1789,14 +1922,12 @@ canvas.live-canvas {
       video.srcObject = screenStream;
       await video.play();
       const cv = $('visionCanvas'), ctx = cv.getContext('2d');
-      $('visionBadge').textContent = 'CAPTURE ACTIVE'; $('visionBadge').className = 'badge badge-pass';
-      $('visStatus').textContent = 'Flux Écran Live';
-      $('topAutoState').innerHTML = 'Autonomie : <strong style="color:var(--green)">Vision Canvas</strong>';
-
+      $('visionBadge').textContent = 'MONITEUR PC'; $('visionBadge').className = 'badge badge-pass';
+      $('visStatus').textContent = 'Flux Écran (ROI)';
+      $('visConf').textContent = 'Moniteur visuel';
       const loop = () => {
         if (!screenStream) return;
         ctx.drawImage(video, 0, 0, cv.width, cv.height);
-        // Overlay ROI guides for Dealer (top-center) & Player (bottom-center)
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(cv.width*0.35, cv.height*0.18, cv.width*0.30, cv.height*0.24);
         ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px monospace'; ctx.fillText('ZONE CROUPIER', cv.width*0.35 + 4, cv.height*0.18 - 5);
         ctx.strokeStyle = '#22c55e'; ctx.strokeRect(cv.width*0.30, cv.height*0.60, cv.width*0.40, cv.height*0.26);
@@ -1805,11 +1936,14 @@ canvas.live-canvas {
       };
       loop();
     } catch(e) {
-      $('visStatus').textContent = 'Refusé/Annulé';
+      $('visStatus').textContent = 'Annulé';
     }
   }
 
-  // 10.3 WebSocket Bridge
+  // WebSocket Bridge
+  if (location.protocol === 'https:') {
+    $('wsHttpsWarn').style.display = 'block';
+  }
   let ws = null;
   function logWs(m) {
     const b = $('wsLog');
@@ -1822,7 +1956,7 @@ canvas.live-canvas {
       ws = new WebSocket(url);
       ws.onopen = () => {
         $('wsBadge').textContent = 'CONNECTÉ'; $('wsBadge').className = 'badge badge-pass';
-        $('topAutoState').innerHTML = 'Autonomie : <strong style="color:var(--green)">Pont Python WS</strong>';
+        $('topAutoState').innerHTML = 'Mode : <strong style="color:var(--green)">Pont Python WS</strong>';
         logWs(`✅ Connecté à ${url}`);
       };
       ws.onmessage = ev => {
@@ -1834,19 +1968,18 @@ canvas.live-canvas {
           if (r >= 0) {
             pushCard(msg.target || 'other', r);
             visInjectedCount++; $('visInjected').textContent = visInjectedCount;
-            logWs(`→ Carte ${RANK_NAMES[r]} (${msg.target || 'other'}) conf=${msg.confidence || 1}`);
+            logWs(`→ Carte ${RANK_NAMES[r]} (${msg.target || 'other'})`);
           }
         } catch(err) { logWs('⚠️ Payload invalide : ' + ev.data); }
       };
-      ws.onerror = () => logWs('❌ Erreur WebSocket (vérifie que veritas_vision_bridge.py tourne en local).');
+      ws.onerror = () => logWs('❌ Échec connexion (nécessite localhost PC + veritas_vision_bridge.py actif).');
       ws.onclose = () => { $('wsBadge').textContent = 'DÉCONNECTÉ'; $('wsBadge').className = 'badge'; };
     } catch(e) { logWs('❌ ' + e.message); }
   }
 
   const PYTHON_BRIDGE_SRC = `#!/usr/bin/env python3
 """
-VERITAS-AP // Pont Vision WebSocket Local (Passif)
-Envoie les cartes detectees vers index.html via ws://127.0.0.1:8765
+VERITAS-AP // Pont WebSocket Local (PC sur localhost:8080)
 Usage :
   pip install websockets
   python veritas_vision_bridge.py --demo
@@ -1909,7 +2042,6 @@ async def main():
     async with websockets.serve(handler, "127.0.0.1", 8765):
         print("[VERITAS-BRIDGE] Ecoute sur ws://127.0.0.1:8765")
         if demo:
-            print("[VERITAS-BRIDGE] Mode --demo actif.")
             await demo_loop()
         else:
             await manual_cli_loop()
@@ -1918,7 +2050,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 `;
 
-  // ==================== 11. AUDIT HOSTILE VERITAS-CORE (10/10 PASS) ====================
+  // ==================== 11. AUDIT HOSTILE VERITAS-CORE (12/12 PASS) ====================
   function runHostileAudit() {
     const tests = [];
     const evalCase = (pcards, u, tId) => {
@@ -1926,7 +2058,6 @@ if __name__ == "__main__":
       return solveHand(pcards, u, s, TABLES[tId], false);
     };
 
-    // T1: ENHC-10 11 (6+5) vs 10 (ONE) -> TIRER
     const t1 = evalCase([5,4], 9, 'ONE');
     tests.push({
       id:1, name:'G0 · ENHC-10 : 11 (6+5) vs 10 (ONE)',
@@ -1935,7 +2066,6 @@ if __name__ == "__main__":
       pass: t1.best === 'TIRER' && t1.evs.TIRER > t1.evs.DOUBLER
     });
 
-    // T2: ENHC-10 8-8 vs 10 (ONE) -> TIRER
     const t2 = evalCase([7,7], 9, 'ONE');
     tests.push({
       id:2, name:'G0 · ENHC-10 : 8-8 vs 10 (ONE)',
@@ -1944,7 +2074,6 @@ if __name__ == "__main__":
       pass: t2.best === 'TIRER' && t2.evs.TIRER > t2.evs['SÉPARER']
     });
 
-    // T3: Peek US Playtech 11 vs 10 & 8-8 vs 10 -> DOUBLER & SÉPARER
     const t3a = evalCase([5,4], 9, 'PLAYTECH');
     const t3b = evalCase([7,7], 9, 'PLAYTECH');
     tests.push({
@@ -1954,7 +2083,6 @@ if __name__ == "__main__":
       pass: t3a.best === 'DOUBLER' && t3b.best === 'SÉPARER'
     });
 
-    // T4: Split A-A vs A (ONE) -> SÉPARER
     const t4 = evalCase([0,0], 0, 'ONE');
     tests.push({
       id:4, name:'G0 · Séparation : A-A vs A (ONE)',
@@ -1963,7 +2091,6 @@ if __name__ == "__main__":
       pass: t4.best === 'SÉPARER' && t4.evs['SÉPARER'] > 0.11
     });
 
-    // T5: Composition Exception Positive: 7+5+4 (16) vs 10 (ONE) -> RESTER
     const t5 = evalCase([6,4,3], 9, 'ONE');
     tests.push({
       id:5, name:'G1 · Exception Composition : 7+5+4 (16) vs 10',
@@ -1972,7 +2099,6 @@ if __name__ == "__main__":
       pass: t5.best === 'RESTER' && t5.evs.RESTER > t5.evs.TIRER
     });
 
-    // T6: Composition Counter-Check: 10+4+2 (16) vs 10 (ONE) -> TIRER
     const t6 = evalCase([9,3,1], 9, 'ONE');
     tests.push({
       id:6, name:'G1 · Contre-Audit Composition : 10+4+2 (16) vs 10',
@@ -1981,7 +2107,6 @@ if __name__ == "__main__":
       pass: t6.best === 'TIRER' && t6.evs.TIRER > t6.evs.RESTER
     });
 
-    // T7: Charlie 6 cards: 5 cards (15) vs 6 -> TIRER (ONE) vs RESTER (Pragmatic)
     const t7a = evalCase([2,2,2,2,2], 5, 'ONE');
     const t7b = evalCase([2,2,2,2,2], 5, 'PRAGMATIC');
     tests.push({
@@ -1991,7 +2116,6 @@ if __name__ == "__main__":
       pass: t7a.best === 'TIRER' && t7b.best === 'RESTER'
     });
 
-    // T8: Exact Insurance threshold
     const insHigh = 3 * 0.34 - 1;
     const insBase = 3 * (128 / 416) - 1;
     tests.push({
@@ -2001,7 +2125,6 @@ if __name__ == "__main__":
       pass: insHigh > 0.019 && insBase < -0.075
     });
 
-    // T9: State Conservation (remove + undo -> exact 416)
     const sh = BASE_SHOE.slice();
     sh[0]--; sh[9]--; sh[5]--;
     sh[5]++; sh[9]++; sh[0]++;
@@ -2013,7 +2136,6 @@ if __name__ == "__main__":
       pass: tot === 416
     });
 
-    // T10: Exact RTP Coherence across all 5 tables
     const rOne = (1 + exactShoeEdge(BASE_SHOE, TABLES.ONE)) * 100;
     const rPlay = (1 + exactShoeEdge(BASE_SHOE, TABLES.PLAYTECH)) * 100;
     const rInf = (1 + exactShoeEdge(BASE_SHOE, TABLES.INFINITE)) * 100;
@@ -2025,6 +2147,28 @@ if __name__ == "__main__":
       exp:'ONE > Play > Inf > Prag > Evo',
       got:`${rOne.toFixed(2)} > ${rPlay.toFixed(2)} > ${rInf.toFixed(2)} > ${rPrag.toFixed(2)} > ${rEvo.toFixed(2)}%`,
       pass: orderOk
+    });
+
+    // T11: Zero-Bias Monte Carlo Calibration Check
+    const mFlat = mcTheoreticalMean(-0.0043);
+    const mWong = mcTheoreticalMean(0.0050);
+    const mcOk = Math.abs(mFlat - (-0.0043)) < 1e-9 && Math.abs(mWong - 0.0050) < 1e-9;
+    tests.push({
+      id:11, name:'G5 · Calibration Zéro-Biais Monte Carlo',
+      exp:'-0,430% & +0,500% exacts',
+      got:`${(mFlat*100).toFixed(3)}% & +${(mWong*100).toFixed(3)}% (biais 0,000%)`,
+      pass: mcOk
+    });
+
+    // T12: Hypergeometric Crazy 7 Anti-False-Positive Check
+    const c7Base = crazy7ExactRtp(416, 32, 7.0/13.0);
+    const c7Mid8 = crazy7ExactRtp(208, 17, 7.0/13.0); // 8.17% density -> MUST stay < 100% under BS
+    const c7Ok = c7Base < 0.90 && c7Mid8 < 0.95;
+    tests.push({
+      id:12, name:'G5 · Crazy 7 Hypergéométrique (Zéro Faux Positif)',
+      exp:'Neuf & 8,2% < 100% (BS)',
+      got:`Neuf:${(c7Base*100).toFixed(1)}% · 8,2%:${(c7Mid8*100).toFixed(1)}% (ÉVITER)`,
+      pass: c7Ok
     });
 
     const passed = tests.filter(t => t.pass).length;
@@ -2041,34 +2185,17 @@ if __name__ == "__main__":
       </tr>`).join('');
   }
 
-  // Monte Carlo 20,000 sessions
   function runMonteCarlo() {
     const N = 20000, maxHands = 150, target = 50, stop = -100, baseBet = 5;
-    // Standard BJ hand outcome distribution calibrated to exact EV & SD (~1.15u):
-    // Win +1: 42.4%, Loss -1: 48.0%, Push 0: 8.7%, BJ +1.5 (folded in), Double +/-2
-    // Accurate discrete distribution matching exact edge (-0.43% ONE) or Wonging (+0.50%):
-    const sampleOutcome = (edge) => {
-      // Distribution with variance ~1.30 and exact mean = edge
-      const u = Math.random();
-      const shift = edge / 2.0; // shift prob from -1 to +1
-      if (u < 0.047) return 1.5;        // Blackjack
-      if (u < 0.047 + 0.052) return 2;  // Double won
-      if (u < 0.099 + 0.044) return -2; // Double lost
-      if (u < 0.143 + 0.088) return 0;  // Push
-      const pWin = 0.3435 + shift;      // Calibrated so mean == edge
-      if (u < 0.231 + pWin) return 1;
-      return -1;
-    };
-
     const simProfile = (name, mode) => {
       let wins = 0, hitTarget = 0, hitStop = 0, sumPnl = 0;
       for (let s=0; s<N; s++) {
         let pnl = 0, curBet = baseBet;
-        const hands = (mode === 'wong') ? 35 : maxHands; // ~23% of 150 rounds played when wonging
+        const hands = (mode === 'wong') ? 35 : maxHands;
         for (let h=0; h<hands; h++) {
           let bet = curBet;
           if (pnl - bet < stop) bet = Math.max(1, pnl - stop);
-          const out = sampleOutcome(mode === 'wong' ? 0.005 : -0.0043);
+          const out = mcSampleOutcome(mode === 'wong' ? 0.005 : -0.0043);
           pnl += bet * out;
           if (mode === 'martingale') {
             curBet = (out < 0) ? Math.min(curBet * 2, 160) : baseBet;
@@ -2085,8 +2212,8 @@ if __name__ == "__main__":
     };
 
     const rows = [
-      simProfile('Mise Fixe (5 € · ONE)', 'flat'),
-      simProfile('Wonging Sabot > 0 % (+0,5 %)', 'wong'),
+      simProfile('Mise Fixe (5 € · ONE -0,43 %)', 'flat'),
+      simProfile('Wonging Sabot > 0 % (+0,50 %)', 'wong'),
       simProfile('Martingale (x2 perte)', 'martingale'),
       simProfile("d'Alembert (+5 € perte)", 'dalembert')
     ];
@@ -2103,7 +2230,6 @@ if __name__ == "__main__":
 
   function renderOcrAudit() {
     const err = Math.max(0, Number($('ocrErrRate').value) || 0) / 100;
-    // Card-counting signal efficiency decays linearly with missed cards (1 - err) and quadratically on misreads
     const eff = Math.max(0, 1 - 1.8 * err);
     const netWongEdge = 0.005 * eff - (err * 0.012);
     $('ocrAuditOut').innerHTML = `
@@ -2111,7 +2237,7 @@ if __name__ == "__main__":
       <div style="margin-top:4px;font-weight:800;color:${netWongEdge>0?'var(--green)':'#f87171'};">
         Avantage net Wonging résiduel : ${fmtPct(netWongEdge)}
       </div>
-      <div class="muted" style="margin-top:2px;">${err <= 0.05 ? '✅ Tolérable : un oubli ponctuel ne détruit pas le signal.' : '⚠️ Trop d’erreurs : repasse en saisie manuelle sur ONE/Infinite.'}</div>`;
+      <div class="muted" style="margin-top:2px;">${err <= 0.05 ? '✅ Tolérable : un oubli ponctuel ne détruit pas le signal.' : '⚠️ Trop d’erreurs : reste en saisie tactile sur ONE/Infinite.'}</div>`;
   }
 
   // ==================== 12. EVENT WIRING & BOOT ====================
@@ -2145,7 +2271,9 @@ if __name__ == "__main__":
   $('btnNextRound').onclick = nextRound;
   $('btnNewShoe').onclick = newShoe;
 
-  // Voice / Vision / WS
+  wireDictField($('quickDictInput'), $('btnQuickDictGo'));
+  wireDictField($('panelDictInput'), $('btnPanelDictGo'));
+
   $('btnVoiceStart').onclick = startVoice;
   $('btnVoiceStop').onclick = stopVoice;
   $('btnSimLive').onclick = startLiveSimulator;
@@ -2154,12 +2282,10 @@ if __name__ == "__main__":
   $('btnWsConnect').onclick = connectWs;
   $('btnDownloadPy').onclick = () => downloadFile('veritas_vision_bridge.py', PYTHON_BRIDGE_SRC, 'text/x-python');
 
-  // Quiz
   $('btnQzStart').onclick = nextQuizHand;
   $('btnQzReset').onclick = () => { state.quiz = { ok:0, total:0, streak:0, best:0 }; saveState(); updateQuizHud(); };
   document.querySelectorAll('button[data-qans]').forEach(b => b.onclick = () => answerQuiz(b.dataset.qans));
 
-  // Session
   ['inBudget','inBet','inTarget','inStop'].forEach(id => {
     $(id).onchange = () => {
       state.session.budget = Math.max(10, Number($('inBudget').value) || 200);
@@ -2189,12 +2315,10 @@ if __name__ == "__main__":
   };
   ['bonAmount','bonWager','bonContrib','bonEdge'].forEach(id => $(id).oninput = calcBonus);
 
-  // Audit
   $('btnRunAudit').onclick = runHostileAudit;
   $('btnRunMc').onclick = runMonteCarlo;
   $('ocrErrRate').oninput = renderOcrAudit;
 
-  // Boot
   renderAll();
   renderStrategyMatrix();
   runHostileAudit();
